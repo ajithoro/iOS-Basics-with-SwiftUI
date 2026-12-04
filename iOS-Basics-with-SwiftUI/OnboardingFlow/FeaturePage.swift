@@ -9,13 +9,15 @@ import SwiftUI
 
 struct FeaturePage: View {
     var body: some View {
-        VStack {
+        VStack(spacing: 30) {
             Text("Features")
                 .font(.title)
                 .fontWeight(.semibold)
                 .padding(.bottom)
-            FeatureCard(imageName: "person.2.square.stack.fill", description: "A multiline description about a feature paired with the image on the left.")
+                .padding(.top, 100)
+            FeatureCard(imageName: "person.2.crop.square.stack.fill", description: "A multiline description about a feature paired with the image on the left.")
             FeatureCard(imageName: "quote.bubble.fill", description: "Short Summary")
+            Spacer()
         }
         .padding(10)
     }
@@ -35,11 +37,17 @@ struct FeatureCard: View {
             Spacer()
         }
         .padding()
-        .background(.tint, in: RoundedRectangle(cornerRadius: 12))
+        .background( RoundedRectangle(cornerRadius: 12)
+            .foregroundStyle(.tint)
+            .opacity(0.25)
+            .brightness(-0.4))
         .foregroundStyle(.white)
     }
 }
 
 #Preview {
     FeaturePage()
+        .frame(maxHeight: .infinity)
+        .background(Gradient(colors: gradientColors))
+        .foregroundStyle(.white)
 }
