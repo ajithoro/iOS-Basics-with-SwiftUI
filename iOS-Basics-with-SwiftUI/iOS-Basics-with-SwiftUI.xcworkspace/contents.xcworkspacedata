@@ -7,4 +7,7 @@
    <FileRef
       location = "group:OnboardingFlow.xcodeproj">
    </FileRef>
+   <FileRef
+      location = "group:DiceRoller.xcodeproj">
+   </FileRef>
 </Workspace>
